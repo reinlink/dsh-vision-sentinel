@@ -1,0 +1,52 @@
+{
+  "name": "dsh-vision-sentinel",
+  "version": "0.1.0",
+  "description": "Standalone local pixel-vision tools for DSH (crop/colors/pixel-diff/foreground/read-pixels/measure/materialize). No model routing, no session gating, no cloud calls.",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT",
+  "dependencies": {
+    "@deepseek-ai/schemastery": ">=3.18.0",
+    "@visioncortex/vtracer": "^1.0.0-alpha.4",
+    "puppeteer-core": "^26.3.0",
+    "sharp": "^0.35.4",
+    "tesseract.js": "^7.0.0"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": []
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reinlink/dsh-vision-sentinel.git"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "vision",
+    "local-tools",
+    "pixel",
+    "ocr",
+    "screenshot",
+    "multimodal"
+  ],
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml"
+  ]
+}

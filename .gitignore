@@ -1,0 +1,5 @@
+node_modules/
+DEVELOPMENT-NOTES.md
+.dsh-vision-local/
+*.log
+browser-screenshots/

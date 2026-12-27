@@ -1,0 +1,11 @@
+# dsh-vision-sentinel bundle layer: mounted automatically on install.
+# Standalone local pixel tools; coexistence note: disable dsh-vision-router
+# (same vision_* tool names) before enabling this plugin.
+- insert:
+    - id: vision-sentinel
+      name: dsh-vision-sentinel
+      config: {}
+
+- id: vision-sentinel
+  name: dsh-vision-sentinel
+  disabled: false
