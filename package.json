@@ -1,6 +1,6 @@
 {
   "name": "dsh-vision-sentinel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Standalone local pixel-vision tools for DSH (crop/colors/pixel-diff/foreground/read-pixels/measure/materialize). No model routing, no session gating, no cloud calls.",
   "type": "module",
   "main": "index.js",
