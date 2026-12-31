@@ -1,6 +1,6 @@
 {
   "name": "dsh-vision-sentinel",
-  "version": "0.1.1",
+  "version": "0.4.0",
   "description": "Standalone local pixel-vision tools for DSH (crop/colors/pixel-diff/foreground/read-pixels/measure/materialize). No model routing, no session gating, no cloud calls.",
   "type": "module",
   "main": "index.js",
@@ -15,7 +15,9 @@
   "dsh": {
     "client": {
       "platform": "web",
-      "inject": []
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
     },
     "bundle": {
       "patch": "./cordis.patch.yml"

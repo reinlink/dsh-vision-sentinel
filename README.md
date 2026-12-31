@@ -76,7 +76,23 @@ vision_present      image="产物.png"                      # 发布回聊天
     ocrLang: chi_sim+eng                        # OCR 语言包
     desktopScreenshot: false                    # 桌面截屏配置默认值
     screenshotDefaultProviders: ["local"]       # 截屏默认开启的提供商白名单
+    maxArtifactPixels: 4000000                   # 裁切类产物像素上限（超过即等比缩小；配置缺省 4000000）
+    ocrCache: true                               # 本地 OCR 结果内存缓存（按图片内容+语言哈希；长图 OCR 逐块命中）
+    ocrCacheTtlSeconds: 3600                     # OCR 缓存有效期（秒；0=不过期）
+    ocrCacheMaxEntries: 200                      # OCR 缓存最大条数
+    pixelCapEnabled: true                        # 传入像素上限开关（关=裁切产物不降采样）
+    trustedFlipEnabled: true                     # 受信任渠道自动翻转开关（关=截屏纯手动）
 ```
+
+### 客户端设置页
+
+设置页有「视觉哨兵 vision-sentinel」一节（`settings.section` 槽），三个快捷项，均持久化到 `~/.dsh-vision-sentinel/state.json`（优先级高于上面的配置）：
+
+- **传入像素上限**：裁切类产物的像素预算（`maxArtifactPixels`）；
+- **OCR 缓存**：本地 OCR 结果内存缓存开关（`ocrCache`）；
+- **受信任的桌面截图渠道**：受信任渠道列表（`screenshotDefaultProviders`），按渠道商 id 添加/移除。
+
+**桌面截屏自动翻转**：宿主侧按会话跟踪「信任签名」——切进受信任渠道强制翻到开、切出受信任渠道强制翻到关（写入 state 文件，最晚在下一次工具调用/截图调用时生效）；两次翻转之间由 👁 按钮点击决定开关。按钮自身每 5 秒轮询 + 窗口聚焦时同步，翻转无需手动刷新可见。
 
 ## 已知限制
 
